@@ -158,8 +158,8 @@ const PROJECTS = [
     ],
     "caption": "Personnalisation des ennemis",
     "summary": "Un jeu mobile en réalité augmentée qui invite le jeu dans le monde réel.",
-    "description": "Dans Head War, détruisez un maximum de têtes présentes dans le monde réel depuis votre téléphone dans un temps défini pour remporter la partie !\n\nJe me suis attelé au développement du tir de balle ainsi que du score. J'ai appris à prendre en main Vuforia et j'ai développé un script permettant de continuer à voir les objets AR y compris lorsque le téléphone ne se focalise plus sur l'image censée les faire apparaître.",
-    "cover": "assets/HeadWar/image_2025-06-24_103015009_edited.jpg",
+    "description": "Dans Head War, détruisez un maximum de têtes présentes dans le monde réel depuis votre téléphone dans un temps défini pour remporter la partie !\n\nJe me suis attelé au développement du tir de balle ainsi que du score. J'ai appris à prendre en main Vuforia et j'ai développé un script permettant de continuer à voir les objets AR y compris lorsque le téléphone ne se focalise plus sur l'image censée les faire apparaître.\n\nIl est nécessaire d'imprimer une image et de placer la caméra dessus afin de faire apparaître les ennmis. Vous pouvez télécharger l'image cible dans les liens ci-dessous.",
+    "cover": "assets/HeadWar/HW_cover.png",
     "media": [
       {
         "type": "image",
@@ -184,9 +184,15 @@ const PROJECTS = [
     ],
     "links": [
       {
-        "label": "Télécharger le jeu (.apk)",
+        "label": "Télécharger le jeu",
         "url": "assets/HeadWar/HeadWar.apk",
         "primary": true
+      },
+      {
+        "label": "L'image cible",
+        "url": "assets/HeadWar/target_image.png",
+        "primary": false,
+        "download": true
       }
     ]
   },
@@ -336,14 +342,14 @@ const PROJECTS = [
     ],
     "links": [
       {
-        "label": "Télécharger le build (.zip)",
-        "url": "assets/Icebreaker/Icebreaker_Build.zip",
+        "label": "Télécharger le jeu",
+        "url": "assets/Icebreaker/icebreaker.apk",
         "primary": true,
         "download": true
       },
       {
-        "label": "Les règles (.docx)",
-        "url": "assets/Icebreaker/BALANCE TON ARCHETYPE.docx",
+        "label": "Les règles",
+        "url": "assets/Icebreaker/BTA_rules.pdf",
         "primary": false,
         "download": true
       }
