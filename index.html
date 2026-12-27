@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alexis Baudillon — Développeur Informatique Graphique & Gameplay</title>
+  <meta
+    name="description"
+    content="Portfolio d'Alexis Baudillon : projets en informatique graphique, shaders HLSL/VR, développement gameplay sous Unity et Unreal Engine."
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="top">
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Accueil Alexis Baudillon">
+        <span class="brand-mark">A.B.</span>
+        <span>Alexis Baudillon</span>
+      </a>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <nav aria-label="Navigation principale">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="#projets">Portfolio</a></li>
+          <li><a href="#a-propos">À propos</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">Master Informatique · Géométrie & Informatique Graphique</div>
+        <h1>Alexis Baudillon,<br /><span>Développeur Graphique</span> &amp; Gameplay.</h1>
+        <p class="hero-lead">
+          Passionné par le cinéma d'animation, les effets visuels et le jeu vidéo. Je conçois des shaders,
+          des mécaniques de gameplay et des expériences 3D temps réel avec Unity, Unreal Engine, C++, C# et HLSL.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+          <a href="#contact" class="btn btn-secondary">Me contacter</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>9+</strong>
+            <span>Projets jouables, shaders &amp; démos 3D</span>
+          </div>
+          <div class="stat-item">
+            <strong>GGJ 2025</strong>
+            <span>Coup de cœur du jury (Var)</span>
+          </div>
+          <div class="stat-item">
+            <strong>C++ / C# / HLSL</strong>
+            <span>Unity · Unreal Engine · Blender · WebGL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projets -->
+    <section id="projets" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Travaux sélectionnés</p>
+            <h2 class="section-title">Portfolio</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filtrer les projets">
+            <button type="button" class="filter-btn is-active" data-filter="all">Tous (9)</button>
+            <button type="button" class="filter-btn" data-filter="shader-3d">Shader &amp; 3D</button>
+            <button type="button" class="filter-btn" data-filter="unity">Unity</button>
+            <button type="button" class="filter-btn" data-filter="unreal">Unreal Engine</button>
+            <button type="button" class="filter-btn" data-filter="mobile">AR &amp; Mobile</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid" aria-live="polite">
+          <!-- Généré automatiquement depuis js/projects.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- À propos & Formation -->
+    <section id="a-propos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Profil</p>
+            <h2 class="section-title">À propos</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="panel">
+            <h3>Un petit peu de moi</h3>
+            <p>
+              Je m'appelle Alexis, j'ai 22 ans et depuis de nombreuses années maintenant, je suis fasciné par le cinéma,
+              qu'il soit en prise de vue réelle ou d'animation, mais aussi par les jeux vidéo.
+            </p>
+            <p>
+              <strong>Mon ambition professionnelle :</strong> faire que chaque spectateur ou utilisateur, quel que soit son âge,
+              éprouve le sentiment d'évasion qui m'inspire au quotidien.
+            </p>
+            <p>
+              De nature passionnée et particulièrement motivé, j'espère que mon portfolio ne vous aura pas laissé indifférent.
+              Sérieux, rigoureux, consciencieux et méthodique, je suis toujours prêt à relever de nouveaux défis techniques.
+            </p>
+          </div>
+
+          <div class="panel">
+            <h3>Formation</h3>
+            <ul class="timeline">
+              <li>
+                <strong>Master Informatique — Parcours Géométrie et Informatique Graphique</strong>
+                <span>Étudiant en Master</span>
+              </li>
+              <li>
+                <strong>Bachelor en Sciences et Ingénierie des Systèmes Numériques pour le Multimédia</strong>
+                <span>Développement interactif, 3D et jeu vidéo</span>
+              </li>
+              <li>
+                <strong>1ère année de prépa intégrée — Polytech Marseille</strong>
+                <span>Sciences de l'ingénieur &amp; informatique</span>
+              </li>
+              <li>
+                <strong>Baccalauréat Général — Mention Très Bien</strong>
+                <span>Lycée Paul Mélizan · Spécialités Mathématiques et Physique-Chimie</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compétences -->
+    <section id="competences" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Stack technique</p>
+            <h2 class="section-title">Compétences</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>// Langages</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">C#</span>
+              <span class="skill-pill">C++</span>
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">Java</span>
+              <span class="skill-pill">ShaderLab / HLSL</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>// Moteurs &amp; 3D</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Unity</span>
+              <span class="skill-pill">Unreal Engine</span>
+              <span class="skill-pill">Blender (bases)</span>
+              <span class="skill-pill">Vuforia (AR)</span>
+              <span class="skill-pill">WebGL</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>// Outils &amp; Soft Skills</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Git</span>
+              <span class="skill-pill">Linux</span>
+              <span class="skill-pill">Travail d'équipe</span>
+              <span class="skill-pill">Rigueur</span>
+              <span class="skill-pill">Adaptabilité / Polyvalence</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <p class="section-kicker">Échangeons</p>
+            <h2 class="section-title">Contactez-moi !</h2>
+            <p style="color: var(--text-muted); margin-top: 0.75rem;">
+              N'hésitez pas à me contacter pour un stage, une opportunité en informatique graphique / gameplay ou de futurs projets.
+            </p>
+
+            <!-- TODO : Remplacez les 3 liens ci-dessous par vos vrais liens -->
+            <div class="contact-links">
+              <a class="contact-link-item" href="mailto:votre.email@exemple.com">
+                E-mail
+                <span>votre.email@exemple.com →</span>
+              </a>
+              <a
+                class="contact-link-item"
+                href="https://www.linkedin.com/in/VOTRE-PROFIL-LINKEDIN/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+                <span>Voir le profil →</span>
+              </a>
+              <a
+                class="contact-link-item"
+                href="https://github.com/VOTRE-PSEUDO-GITHUB"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+                <span>Voir mes dépôts →</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Par défaut, ce formulaire ouvre le client mail (zéro serveur, zéro cookie).
+               Pour recevoir les messages directement sans client mail, créez un endpoint gratuit sur Formspree
+               et ajoutez action="https://formspree.io/f/VOTRE_ID" method="POST" data-endpoint="true" -->
+          <form
+            id="contact-form"
+            class="contact-form"
+            data-email="votre.email@exemple.com"
+          >
+            <div class="form-row">
+              <div class="field">
+                <label for="firstName">Prénom</label>
+                <input id="firstName" name="firstName" type="text" required autocomplete="given-name" />
+              </div>
+              <div class="field">
+                <label for="lastName">Nom de famille</label>
+                <input id="lastName" name="lastName" type="text" required autocomplete="family-name" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" required autocomplete="email" />
+            </div>
+
+            <div class="field">
+              <label for="subject">Objet</label>
+              <input id="subject" name="subject" type="text" required />
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Laissez-moi un message..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Envoyer</button>
+            <p class="form-note">
+              Aucune donnée n'est stockée ni revendue : ce formulaire sert uniquement à initier un échange par e-mail.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Détail Projet -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <h2 id="modal-title"></h2>
+          <p id="modal-subtitle"></p>
+        </div>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Fermer la fenêtre">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-award" class="modal-award-banner" hidden></div>
+        <div id="modal-stage" class="modal-stage"></div>
+        <p id="modal-caption" class="modal-caption" hidden></p>
+        <div id="modal-thumbs" class="modal-thumbs" hidden></div>
+        <div id="modal-meta" class="meta-grid"></div>
+        <p id="modal-description" class="modal-description"></p>
+        <div id="modal-tech" class="tag-list"></div>
+        <div id="modal-actions" class="modal-actions" hidden></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="modal-prev" type="button" class="btn btn-secondary btn-sm">← Précédent</button>
+        <button id="modal-next" type="button" class="btn btn-secondary btn-sm">Suivant →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Alexis Baudillon — Hébergé sur GitHub Pages.</div>
+      <div class="footer-links">
+        <a href="#projets">Projets</a>
+        <a href="#a-propos">À propos</a>
+        <a href="https://www.linkedin.com/in/VOTRE-PROFIL-LINKEDIN/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="#top">Haut de page ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
