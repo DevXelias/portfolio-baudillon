@@ -1,6 +1,5 @@
 // Données des projets du portfolio d'Alexis Baudillon.
 // Pour ajouter un projet, copiez un bloc ci-dessous et placez vos médias dans assets/.
-// Note : les chemins correspondent exactement à vos sous-dossiers Google Drive 'Site Portfolio'.
 
 const PROJECTS = [
   {
@@ -21,7 +20,7 @@ const PROJECTS = [
       "VR"
     ],
     "caption": "Démo en réalité virtuelle — réglage dynamique du noise",
-    "summary": "Écriture sur tableau en VR avec un shader ShaderLab / HLSL reproduisant les imperfections du tracé via un noise paramétrable.",
+    "summary": "Capturer le grain imparfait, tactile et poétique de l'écriture sur un tableau en réalité virtuelle.",
     "description": "J'ai développé en réalité virtuelle la possibilité d'écrire sur un tableau.\n\nEn ShaderLab et HLSL, j'ai conçu un shader censé reproduire les imperfections de l'écriture avec un bruit (noise) dont il est possible d'ajuster l'intensité en temps réel, comme démontré dans la vidéo.",
     "cover": "assets/Shader/image_2026-02-22_122922581.png",
     "media": [
@@ -56,7 +55,7 @@ const PROJECTS = [
       "Gameplay"
     ],
     "caption": "Combat de boss",
-    "summary": "Platformer 2D réalisé lors de la Global Game Jam Var 2025 : boss final, intégration complète des animations et mécaniques de tir/déplacement.",
+    "summary": "Un petit conte de bulles et d'aventure né en game jam, récompensé par le jury.",
     "description": "Je me suis attelé au développement du combat face au boss final. Je me suis aussi occupé de toutes les intégrations des animations : notre artiste nous envoyait des sprites et je me chargeais de les animer dans Unity.\n\nJ'ai également aidé au développement de la mécanique de tir et de déplacement.",
     "cover": "assets/Lulu/Capture d'écran 2025-01-27 154604.png",
     "media": [
@@ -111,7 +110,7 @@ const PROJECTS = [
       "UI"
     ],
     "caption": "Renvoyez les coups avec votre sabre",
-    "summary": "Hack and Slash sous Unreal Engine : renvoi de tirs de blaster au sabre, IA par Behavior Trees et combat de boss face à un Jedi.",
+    "summary": "Un hommage aux films d'aventure et duels au sabre, conçu sous Unreal Engine.",
     "description": "Attack of the Clones est un jeu où vous devez vous venger d'un Jedi vous ayant fait du mal par le passé. Pour cela, vous devrez arriver à bout des clones qui le protègent en renvoyant leurs tirs de blaster avec votre sabre ou en les attaquant directement. Récupérez ensuite les badges et avancez dans le niveau pour un combat d'anthologie face au Jedi ! Attention, celui-ci a plusieurs attaques à son arc et peut même esquiver vos coups.\n\nVous pouvez modifier la langue dans les options.\n\nJ'ai développé toutes les mécaniques du jeu, ce qui m'a permis de me familiariser avec Unreal Engine, le Blueprint et tout particulièrement les Behavior Trees.",
     "cover": "assets/AOTC/image_2025-06-24_110326241.png",
     "media": [
@@ -157,7 +156,7 @@ const PROJECTS = [
       "Android"
     ],
     "caption": "Personnalisation des ennemis",
-    "summary": "Jeu mobile en réalité augmentée avec Unity & Vuforia : tir, score et persistance des objets AR hors champ de l'image cible.",
+    "summary": "Un jeu mobile en réalité augmentée qui invite le jeu dans le monde réel.",
     "description": "Dans Head War, détruisez un maximum de têtes présentes dans le monde réel depuis votre téléphone dans un temps défini pour remporter la partie !\n\nJe me suis attelé au développement du tir de balle ainsi que du score. J'ai appris à prendre en main Vuforia et j'ai développé un script permettant de continuer à voir les objets AR y compris lorsque le téléphone ne se focalise plus sur l'image censée les faire apparaître.",
     "cover": "assets/HeadWar/image_2025-06-24_103015009_edited.jpg",
     "media": [
@@ -201,7 +200,7 @@ const PROJECTS = [
       "UI"
     ],
     "caption": "Améliorez votre équipement pour espérer un meilleur score !",
-    "summary": "Rogue-like PC : mouvements, transitions de scènes, système de combat, boutique/améliorations et intégration complète des animations.",
+    "summary": "Un voyage de flibustiers en miniature : mouvements, combats et améliorations.",
     "description": "Je me suis occupé du développement du mouvement du personnage, de son déplacement à travers les scènes, des interactions avec le marchand, du système de combat, de l'amélioration de certaines capacités ainsi que de certains éléments d'UI.\n\nJ'ai aussi implémenté toutes les animations présentes dans le jeu.",
     "cover": "assets/Pirates/image_2025-02-02_184050440.png",
     "media": [
@@ -252,7 +251,7 @@ const PROJECTS = [
       "UV Mapping"
     ],
     "caption": "Trouvez un moyen de poser la sphère sur la base pour sortir !",
-    "summary": "Puzzle-game 3D avec mécanique de portails, contrôle du personnage et texturage du niveau via UV maps sous Blender.",
+    "summary": "Un puzzle-game 3D autour des portails, de l'espace et du texturage UV sous Blender.",
     "description": "Je me suis occupé des déplacements du personnage et de la mécanique de portails, qui m'a donné du fil à retordre !\n\nJ'ai aussi texturé le niveau en manipulant les UV maps sur Blender.",
     "cover": "assets/ShardsOfIdentity/Capture d'écran 2025-02-02 180226.png",
     "media": [
@@ -297,7 +296,7 @@ const PROJECTS = [
       "UI"
     ],
     "caption": "Un jeu hybride combinant support virtuel et physique !",
-    "summary": "Serious game icebreaker hybride (app Android + cartes physiques) : attribution aléatoire des rôles, phases de présentation et de vote.",
+    "summary": "Un serious game convivial mêlant application mobile et cartes physiques pour briser la glace.",
     "description": "Balance ton archétype est un serious game de type icebreaker dans lequel des personnes se présentent selon l'archétype qui leur est aléatoirement assigné ; leur but est de retrouver l'archétype de chacun à la fin. Le jeu combine support virtuel et physique.\n\nJe me suis chargé du développement des assignations aléatoires de rôles ainsi que des différentes phases de vote et de présentation en mettant à jour l'UI.",
     "cover": "assets/Icebraker/Capture d'écran 2025-02-02 195107_edited.jpg",
     "media": [
@@ -355,7 +354,7 @@ const PROJECTS = [
       "Modélisation 3D"
     ],
     "caption": "Visite virtuelle du campus modélisé sous Blender et éclairé sous Unity",
-    "summary": "Modélisation complète d'un bâtiment en 3D sous Blender et éclairage optimisé sur Unity via baking des lumières.",
+    "summary": "Modéliser l'espace et la lumière d'un bâtiment en 3D pour une balade fluide sous Unity.",
     "description": "Je me suis chargé de la modélisation complète du bâtiment en 3D via Blender.\n\nJe suis aussi à l'origine de l'éclairage de la scène sur Unity, où j'ai dû bake les lumières pour assurer une meilleure optimisation en temps réel.",
     "cover": "assets/Campus/Capture d'écran 2024-01-14 124408.png",
     "media": [
@@ -389,7 +388,7 @@ const PROJECTS = [
       "Instanciation"
     ],
     "caption": "Survivez le plus longtemps pour marquer un maximum de points !",
-    "summary": "Jeu d'arcade inspiré de Space Invaders entièrement programmé sous Unity autour des singletons et de l'instanciation dynamique.",
+    "summary": "Un shoot'em up arcade inspiré des classiques, entièrement programmé sous Unity.",
     "description": "Je suis à l'origine de tout ce qui est présent dans le jeu en termes de programmation.\n\nIl s'agit d'un projet débuté en classe visant à mettre en pratique l'utilisation des singletons et des instanciations de GameObjects dans Unity.",
     "cover": "assets/TIEInvaders/image_2025-02-02_175239322_edited.jpg",
     "media": [

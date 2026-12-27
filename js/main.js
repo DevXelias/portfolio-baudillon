@@ -35,7 +35,7 @@
   function createFallbackBox(title, path) {
     const div = document.createElement("div");
     div.className = "media-fallback";
-    div.innerHTML = `<strong>${title}</strong><span>Placez le média dans :<br>${path}</span>`;
+    div.innerHTML = `<strong>${title}</strong><span>${path}</span>`;
     return div;
   }
 
@@ -74,28 +74,15 @@
         mediaDiv.appendChild(vidPill);
       }
 
-      const yearSpan = document.createElement("span");
-      yearSpan.className = "card-year";
-      yearSpan.textContent = project.year;
-      mediaDiv.appendChild(yearSpan);
-
-      if (project.award) {
-        const awardSpan = document.createElement("span");
-        awardSpan.className = "card-award";
-        awardSpan.textContent = `★ ${project.award}`;
-        mediaDiv.appendChild(awardSpan);
-      }
-
       const body = document.createElement("div");
       body.className = "card-body";
       body.innerHTML = `
-        <div class="card-meta">${project.type} · ${project.platform}</div>
-        <h3 class="card-title">${project.title}</h3>
-        <p class="card-role">${project.role}</p>
-        <p class="card-excerpt">${project.summary}</p>
-        <div class="tag-list">
-          ${project.tech.map((t) => `<span class="tag">${t}</span>`).join("")}
+        <div class="card-title-row">
+          <h3 class="card-title">${project.title}</h3>
+          <span class="card-year">${project.year}</span>
         </div>
+        ${project.award ? `<p class="card-award">★ ${project.award}</p>` : ""}
+        <p class="card-excerpt">« ${project.summary} »</p>
       `;
 
       card.appendChild(mediaDiv);
@@ -184,7 +171,7 @@
         btn.setAttribute("aria-label", item.label || `Aperçu ${idx + 1}`);
 
         if (item.type === "video") {
-          btn.innerHTML = `<span class="thumb-video-badge">▶ VIDÉO</span>`;
+          btn.innerHTML = `<span class="thumb-video-badge">▶ Vidéo</span>`;
         } else {
           const thumbImg = document.createElement("img");
           thumbImg.src = safeUrl(item.src);
@@ -213,8 +200,7 @@
     `;
 
     modalDescription.textContent = project.description;
-
-    modalTech.innerHTML = project.tech.map((t) => `<span class="tag">${t}</span>`).join("");
+    modalTech.textContent = `Outils : ${project.tech.join(" · ")}`;
 
     modalActions.innerHTML = "";
     if (Array.isArray(project.links) && project.links.length > 0) {
@@ -255,7 +241,6 @@
 
   function closeModal() {
     if (!modal || !modal.classList.contains("is-open")) return;
-    // Pause any playing video when closing
     modalStage.querySelectorAll("video").forEach((v) => v.pause());
     modal.classList.remove("is-open");
     document.body.style.overflow = "";
@@ -264,7 +249,6 @@
     }
   }
 
-  // Filter buttons
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterBtns.forEach((b) => b.classList.remove("is-active"));
@@ -274,7 +258,6 @@
     });
   });
 
-  // Modal controls
   if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
   if (modal) {
     modal.addEventListener("click", (e) => {
@@ -301,7 +284,6 @@
     if (e.key === "ArrowRight") nextBtn.click();
   });
 
-  // Mobile nav toggle
   if (navToggle && navLinks) {
     navToggle.addEventListener("click", () => {
       const expanded = navLinks.classList.toggle("is-open");
@@ -315,11 +297,9 @@
     });
   }
 
-  // Contact form fallback via mailto (works without backend or cookies)
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
     contactForm.addEventListener("submit", (e) => {
-      // If you configure a Formspree endpoint in action="", remove this block or let it submit natively.
       if (!contactForm.dataset.endpoint) {
         e.preventDefault();
         const emailTarget = contactForm.dataset.email || "votre.email@exemple.com";
@@ -335,7 +315,6 @@
     });
   }
 
-  // Initial render + deep link support (#projet/slug)
   renderCards();
   if (location.hash.startsWith("#projet/")) {
     const slug = location.hash.replace("#projet/", "");

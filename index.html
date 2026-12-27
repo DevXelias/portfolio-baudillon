@@ -3,10 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alexis Baudillon — Développeur Informatique Graphique & Gameplay</title>
+  <title>Alexis Baudillon — Créer pour faire rêver</title>
   <meta
     name="description"
-    content="Portfolio d'Alexis Baudillon : projets en informatique graphique, shaders HLSL/VR, développement gameplay sous Unity et Unreal Engine."
+    content="Portfolio d'Alexis Baudillon : développeur graphique, créateur de jeux et passionné de cinéma."
+  />
+  <!-- Polices éditoriale & manuscrite (Google Fonts : aucun cookie déposé).
+       Pour un mode 100 % hors-ligne sans aucune requête externe, supprimez ces 3 lignes :
+       les polices système Georgia / cursive prendront automatiquement le relais. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
   />
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -15,8 +24,8 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Accueil Alexis Baudillon">
-        <span class="brand-mark">A.B.</span>
-        <span>Alexis Baudillon</span>
+        <strong>Alexis Baudillon</strong>
+        <span>cinéma &amp; jeu vidéo</span>
       </a>
 
       <button
@@ -31,10 +40,10 @@
 
       <nav aria-label="Navigation principale">
         <ul id="nav-links" class="nav-links">
-          <li><a href="#projets">Portfolio</a></li>
+          <li><a href="#projets">Projets</a></li>
           <li><a href="#a-propos">À propos</a></li>
-          <li><a href="#competences">Compétences</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li class="nav-location">Marseille, France</li>
         </ul>
       </nav>
     </div>
@@ -44,31 +53,20 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="hero-eyebrow">Master Informatique · Géométrie & Informatique Graphique</div>
-        <h1>Alexis Baudillon,<br /><span>Développeur Graphique</span> &amp; Gameplay.</h1>
+        <div class="hero-title-wrap">
+          <span class="hero-script">Créer pour faire rêver</span>
+          <h1>Alexis Baudillon</h1>
+        </div>
+
+        <p class="hero-tagline">Développeur graphique, créateur de jeux &amp; amoureux de cinéma.</p>
         <p class="hero-lead">
-          Passionné par le cinéma d'animation, les effets visuels et le jeu vidéo. Je conçois des shaders,
-          des mécaniques de gameplay et des expériences 3D temps réel avec Unity, Unreal Engine, C++, C# et HLSL.
+          Je conçois des mondes interactifs, des histoires à jouer et des images en mouvement
+          à la croisée du cinéma et du jeu vidéo — pour offrir aux gens un moment d'évasion et un peu de bonheur.
         </p>
 
         <div class="hero-actions">
-          <a href="#projets" class="btn btn-primary">Voir mes projets</a>
-          <a href="#contact" class="btn btn-secondary">Me contacter</a>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat-item">
-            <strong>9+</strong>
-            <span>Projets jouables, shaders &amp; démos 3D</span>
-          </div>
-          <div class="stat-item">
-            <strong>GGJ 2025</strong>
-            <span>Coup de cœur du jury (Var)</span>
-          </div>
-          <div class="stat-item">
-            <strong>C++ / C# / HLSL</strong>
-            <span>Unity · Unreal Engine · Blender · WebGL</span>
-          </div>
+          <a href="#projets" class="btn btn-primary">Découvrir mes projets</a>
+          <a href="#contact" class="btn btn-secondary">Écrivons-nous</a>
         </div>
       </div>
     </section>
@@ -78,12 +76,12 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-kicker">Travaux sélectionnés</p>
-            <h2 class="section-title">Portfolio</h2>
+            <h2 class="section-title">Travaux choisis</h2>
+            <p class="section-subtitle">Cliquez sur une image pour découvrir le projet, ses visuels et ses démos.</p>
           </div>
 
           <div class="filter-bar" role="group" aria-label="Filtrer les projets">
-            <button type="button" class="filter-btn is-active" data-filter="all">Tous (9)</button>
+            <button type="button" class="filter-btn is-active" data-filter="all">Tous</button>
             <button type="button" class="filter-btn" data-filter="shader-3d">Shader &amp; 3D</button>
             <button type="button" class="filter-btn" data-filter="unity">Unity</button>
             <button type="button" class="filter-btn" data-filter="unreal">Unreal Engine</button>
@@ -101,35 +99,32 @@
     <section id="a-propos" class="section">
       <div class="container">
         <div class="section-header">
-          <div>
-            <p class="section-kicker">Profil</p>
-            <h2 class="section-title">À propos</h2>
-          </div>
+          <h2 class="section-title">À propos</h2>
         </div>
 
         <div class="about-grid">
-          <div class="panel">
+          <div class="about-prose">
             <h3>Un petit peu de moi</h3>
             <p>
               Je m'appelle Alexis, j'ai 22 ans et depuis de nombreuses années maintenant, je suis fasciné par le cinéma,
               qu'il soit en prise de vue réelle ou d'animation, mais aussi par les jeux vidéo.
             </p>
             <p>
-              <strong>Mon ambition professionnelle :</strong> faire que chaque spectateur ou utilisateur, quel que soit son âge,
+              Mon ambition professionnelle : faire que chaque spectateur ou utilisateur, quel que soit son âge,
               éprouve le sentiment d'évasion qui m'inspire au quotidien.
             </p>
             <p>
               De nature passionnée et particulièrement motivé, j'espère que mon portfolio ne vous aura pas laissé indifférent.
-              Sérieux, rigoureux, consciencieux et méthodique, je suis toujours prêt à relever de nouveaux défis techniques.
+              Sérieux, rigoureux, consciencieux et méthodique, je suis toujours prêt à donner vie à de nouveaux projets.
             </p>
           </div>
 
-          <div class="panel">
-            <h3>Formation</h3>
+          <div class="about-timeline">
+            <h3>Parcours</h3>
             <ul class="timeline">
               <li>
-                <strong>Master Informatique — Parcours Géométrie et Informatique Graphique</strong>
-                <span>Étudiant en Master</span>
+                <strong>Master Informatique — Géométrie et Informatique Graphique</strong>
+                <span>Aix-Marseille Université</span>
               </li>
               <li>
                 <strong>Bachelor en Sciences et Ingénierie des Systèmes Numériques pour le Multimédia</strong>
@@ -141,7 +136,7 @@
               </li>
               <li>
                 <strong>Baccalauréat Général — Mention Très Bien</strong>
-                <span>Lycée Paul Mélizan · Spécialités Mathématiques et Physique-Chimie</span>
+                <span>Lycée Paul Mélizan · Mathématiques et Physique-Chimie</span>
               </li>
             </ul>
           </div>
@@ -152,45 +147,20 @@
     <!-- Compétences -->
     <section id="competences" class="section">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">Stack technique</p>
-            <h2 class="section-title">Compétences</h2>
-          </div>
-        </div>
-
         <div class="skills-grid">
-          <div class="skill-card">
-            <h3>// Langages</h3>
-            <div class="skill-pills">
-              <span class="skill-pill">C#</span>
-              <span class="skill-pill">C++</span>
-              <span class="skill-pill">Python</span>
-              <span class="skill-pill">Java</span>
-              <span class="skill-pill">ShaderLab / HLSL</span>
-            </div>
+          <div class="skill-group">
+            <h3>Langages</h3>
+            <p>C#, C++, Python, Java, ShaderLab &amp; HLSL</p>
           </div>
 
-          <div class="skill-card">
-            <h3>// Moteurs &amp; 3D</h3>
-            <div class="skill-pills">
-              <span class="skill-pill">Unity</span>
-              <span class="skill-pill">Unreal Engine</span>
-              <span class="skill-pill">Blender (bases)</span>
-              <span class="skill-pill">Vuforia (AR)</span>
-              <span class="skill-pill">WebGL</span>
-            </div>
+          <div class="skill-group">
+            <h3>Création &amp; 3D</h3>
+            <p>Unity, Unreal Engine, Blender (bases), Vuforia, WebGL</p>
           </div>
 
-          <div class="skill-card">
-            <h3>// Outils &amp; Soft Skills</h3>
-            <div class="skill-pills">
-              <span class="skill-pill">Git</span>
-              <span class="skill-pill">Linux</span>
-              <span class="skill-pill">Travail d'équipe</span>
-              <span class="skill-pill">Rigueur</span>
-              <span class="skill-pill">Adaptabilité / Polyvalence</span>
-            </div>
+          <div class="skill-group">
+            <h3>Façon de travailler</h3>
+            <p>Git, Linux, travail d'équipe, rigueur et adaptabilité</p>
           </div>
         </div>
       </div>
@@ -201,21 +171,21 @@
       <div class="container">
         <div class="contact-box">
           <div>
-            <p class="section-kicker">Échangeons</p>
-            <h2 class="section-title">Contactez-moi !</h2>
-            <p style="color: var(--text-muted); margin-top: 0.75rem;">
-              N'hésitez pas à me contacter pour un stage, une opportunité en informatique graphique / gameplay ou de futurs projets.
+            <h2 class="section-title">Contactez-moi</h2>
+            <p style="color: var(--text-muted); margin-top: 0.85rem;">
+              Pour un stage, une collaboration ou simplement échanger autour du cinéma, de la 3D ou du jeu vidéo,
+              n'hésitez pas à m'écrire.
             </p>
 
             <!-- TODO : Remplacez les 3 liens ci-dessous par vos vrais liens -->
             <div class="contact-links">
-              <a class="contact-link-item" href="mailto:votre.email@exemple.com">
+              <a class="contact-link-item" href="mailto:alexis.baudillon@gmail.com">
                 E-mail
-                <span>votre.email@exemple.com →</span>
+                <span>alexis.baudillon@gmail.com →</span>
               </a>
               <a
                 class="contact-link-item"
-                href="https://www.linkedin.com/in/VOTRE-PROFIL-LINKEDIN/"
+                href="https://www.linkedin.com/in/alexis-baudillon/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -224,7 +194,7 @@
               </a>
               <a
                 class="contact-link-item"
-                href="https://github.com/VOTRE-PSEUDO-GITHUB"
+                href="https://github.com/devxelias"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -234,13 +204,10 @@
             </div>
           </div>
 
-          <!-- Par défaut, ce formulaire ouvre le client mail (zéro serveur, zéro cookie).
-               Pour recevoir les messages directement sans client mail, créez un endpoint gratuit sur Formspree
-               et ajoutez action="https://formspree.io/f/VOTRE_ID" method="POST" data-endpoint="true" -->
           <form
             id="contact-form"
             class="contact-form"
-            data-email="votre.email@exemple.com"
+            data-email="alexis.baudillon@gmail.com"
           >
             <div class="form-row">
               <div class="field">
@@ -248,7 +215,7 @@
                 <input id="firstName" name="firstName" type="text" required autocomplete="given-name" />
               </div>
               <div class="field">
-                <label for="lastName">Nom de famille</label>
+                <label for="lastName">Nom</label>
                 <input id="lastName" name="lastName" type="text" required autocomplete="family-name" />
               </div>
             </div>
@@ -296,7 +263,7 @@
         <div id="modal-thumbs" class="modal-thumbs" hidden></div>
         <div id="modal-meta" class="meta-grid"></div>
         <p id="modal-description" class="modal-description"></p>
-        <div id="modal-tech" class="tag-list"></div>
+        <div id="modal-tech" class="modal-tech-line"></div>
         <div id="modal-actions" class="modal-actions" hidden></div>
       </div>
 
@@ -310,11 +277,10 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>© 2026 Alexis Baudillon — Hébergé sur GitHub Pages.</div>
+      <div>© 2026 Alexis Baudillon — Marseille, France</div>
+      <div>Fait avec le cœur · Sans traceurs ni cookies</div>
       <div class="footer-links">
-        <a href="#projets">Projets</a>
-        <a href="#a-propos">À propos</a>
-        <a href="https://www.linkedin.com/in/VOTRE-PROFIL-LINKEDIN/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/alexis-baudillon/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="mentions-legales.html">Mentions légales</a>
         <a href="#top">Haut de page ↑</a>
       </div>
