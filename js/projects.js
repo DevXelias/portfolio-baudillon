@@ -298,39 +298,39 @@ const PROJECTS = [
     "caption": "Un jeu hybride combinant support virtuel et physique !",
     "summary": "Un serious game convivial mêlant application mobile et cartes physiques pour briser la glace.",
     "description": "Balance ton archétype est un serious game de type icebreaker dans lequel des personnes se présentent selon l'archétype qui leur est aléatoirement assigné ; leur but est de retrouver l'archétype de chacun à la fin. Le jeu combine support virtuel et physique.\n\nJe me suis chargé du développement des assignations aléatoires de rôles ainsi que des différentes phases de vote et de présentation en mettant à jour l'UI.",
-    "cover": "assets/Icebraker/Capture d'écran 2025-02-02 195107_edited.jpg",
+    "cover": "assets/Icebreaker/Capture d'écran 2025-02-02 195107_edited.jpg",
     "media": [
       {
         "type": "image",
-        "src": "assets/Icebraker/Capture d'écran 2025-02-02 195107_edited.jpg",
+        "src": "assets/Icebreaker/Capture d'écran 2025-02-02 195107_edited.jpg",
         "alt": "Balance ton archétype — écran titre"
       },
       {
         "type": "image",
-        "src": "assets/Icebraker/Capture d'écran 2025-02-02 195050_edited.jpg",
+        "src": "assets/Icebreaker/Capture d'écran 2025-02-02 195050_edited.jpg",
         "alt": "Balance ton archétype — interface"
       },
       {
         "type": "image",
-        "src": "assets/Icebraker/Capture d'écran 2025-02-02 195139.png",
+        "src": "assets/Icebreaker/Capture d'écran 2025-02-02 195139.png",
         "alt": "Balance ton archétype — phase de jeu"
       },
       {
         "type": "image",
-        "src": "assets/Icebraker/image_2025-02-02_195605755.png",
+        "src": "assets/Icebreaker/image_2025-02-02_195605755.png",
         "alt": "Balance ton archétype — support hybride"
       }
     ],
     "links": [
       {
         "label": "Télécharger le build (.zip)",
-        "url": "assets/Icebraker/Icebreaker_Build.zip",
+        "url": "assets/Icebreaker/Icebreaker_Build.zip",
         "primary": true,
         "download": true
       },
       {
         "label": "Les règles (.docx)",
-        "url": "assets/Icebraker/BALANCE TON ARCHETYPE.docx",
+        "url": "assets/Icebreaker/BALANCE TON ARCHETYPE.docx",
         "primary": false,
         "download": true
       }
