@@ -311,7 +311,7 @@ const PROJECTS = [
     "caption": "Un jeu hybride combinant support virtuel et physique !",
     "summary": "Un serious game convivial mêlant application mobile et interactions réelles pour briser la glace.",
     "description": "Balance ton archétype est un serious game de type icebreaker dans lequel des personnes se présentent selon l'archétype qui leur est aléatoirement assigné ; leur but est de retrouver l'archétype de chacun à la fin. Le jeu combine support virtuel et physique.\n\nJe me suis chargé du développement des assignations aléatoires de rôles ainsi que des différentes phases de vote et de présentation en mettant à jour l'UI.",
-    "cover": "assets/Icebreaker/cover.png",
+    "cover": "assets/Icebreaker/Cover.png",
     "media": [
       {
         "type": "image",
