@@ -23,7 +23,7 @@
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Accueil Alexis Baudillon">
         <strong>Alexis Baudillon</strong>
-        <span>Apprenti programmeur graphique</span>
+        <span data-i18n="brand_role">Apprenti programmeur graphique</span>
       </a>
 
       <button
@@ -38,10 +38,16 @@
 
       <nav aria-label="Navigation principale">
         <ul id="nav-links" class="nav-links">
-          <li><a href="#projets">Projets</a></li>
-          <li><a href="#a-propos">À propos</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#projets" data-i18n="nav_projects">Projets</a></li>
+          <li><a href="#a-propos" data-i18n="nav_about">À propos</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
           <li class="nav-location">Marseille, France</li>
+          <li>
+            <div class="lang-switch" role="group" aria-label="Choisir la langue / Choose language">
+              <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
+              <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+          </li>
         </ul>
       </nav>
     </div>
@@ -52,22 +58,23 @@
     <section class="hero">
       <div class="container">
         <div class="hero-title-wrap">
-          <span class="hero-script">Créer pour faire rêver</span>
+          <span class="hero-script" data-i18n="hero_script">Créer pour faire rêver</span>
           <h1>Alexis Baudillon</h1>
         </div>
-
-        <p class="hero-tagline">Programmeur graphique, créateur de jeux &amp; amoureux de cinéma.</p>
-        <p class="hero-lead">
-          Etudiant en Master Informatique - parcours Géométrie et Informatique Graphique à Aix-Marseille Université,
+        <p class="hero-tagline" data-i18n="hero_tagline">
+          Apprenti programmeur graphique, créateur de jeux &amp; amoureux de cinéma.
+        </p>
+        <p class="hero-lead" data-i18n="hero_lead">
+          Étudiant en Master Informatique - parcours Géométrie et Informatique Graphique à Aix-Marseille Université,
           je suis depuis toujours passionné par le cinéma et nourri par la volonté de contribuer
-          à mon échelle à faire rêver les spectateurs, quel que soit leur âge. Je suis actuellement 
-          à la recherche d'un stage afin de faire évoluer mes compétences dans le domaine de la programmation 
-          graphique. 
+          à mon échelle à faire rêver les spectateurs, quel que soit leur âge. Je suis actuellement
+          à la recherche d'un stage afin de faire évoluer mes compétences dans le domaine de la programmation
+          graphique.
         </p>
 
         <div class="hero-actions">
-          <a href="#projets" class="btn btn-primary">Découvrir mes projets</a>
-          <a href="#contact" class="btn btn-secondary">Écrivons-nous</a>
+          <a href="#projets" class="btn btn-primary" data-i18n="hero_cta_projects">Découvrir mes projets</a>
+          <a href="#contact" class="btn btn-secondary" data-i18n="hero_cta_contact">Écrivons-nous</a>
         </div>
       </div>
     </section>
@@ -77,16 +84,18 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Travaux réalisés</h2>
-            <p class="section-subtitle">Cliquez sur une image pour découvrir le projet, ses visuels et ses démos.</p>
+            <h2 class="section-title" data-i18n="projects_title">Travaux réalisés</h2>
+            <p class="section-subtitle" data-i18n="projects_subtitle">
+              Cliquez sur une image pour découvrir le projet, ses visuels et ses démos.
+            </p>
           </div>
 
           <div class="filter-bar" role="group" aria-label="Filtrer les projets">
-            <button type="button" class="filter-btn is-active" data-filter="all">Tous</button>
-            <button type="button" class="filter-btn" data-filter="shader-3d">Shader &amp; 3D</button>
-            <button type="button" class="filter-btn" data-filter="unity">Unity</button>
-            <button type="button" class="filter-btn" data-filter="unreal">Unreal Engine</button>
-            <button type="button" class="filter-btn" data-filter="mobile">AR &amp; Mobile</button>
+            <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="filter_all">Tous</button>
+            <button type="button" class="filter-btn" data-filter="shader-3d" data-i18n="filter_shader">Shader &amp; 3D</button>
+            <button type="button" class="filter-btn" data-filter="unity" data-i18n="filter_unity">Unity</button>
+            <button type="button" class="filter-btn" data-filter="unreal" data-i18n="filter_unreal">Unreal Engine</button>
+            <button type="button" class="filter-btn" data-filter="mobile" data-i18n="filter_mobile">AR &amp; Mobile</button>
           </div>
         </div>
 
@@ -100,44 +109,44 @@
     <section id="a-propos" class="section">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">À propos</h2>
+          <h2 class="section-title" data-i18n="about_title">À propos</h2>
         </div>
 
         <div class="about-grid">
           <div class="about-prose">
-            <h3>Un petit peu de moi</h3>
-            <p>
+            <h3 data-i18n="about_me_title">Un petit peu de moi</h3>
+            <p data-i18n="about_p1">
               Je m'appelle Alexis, j'ai 22 ans et depuis de nombreuses années maintenant, je suis fasciné par le cinéma,
               qu'il soit en prise de vue réelle ou d'animation, mais aussi par les jeux vidéo.
             </p>
-            <p>
+            <p data-i18n="about_p2">
               Mon ambition professionnelle : faire que chaque spectateur ou utilisateur, quel que soit son âge,
               éprouve le sentiment d'évasion qui m'inspire au quotidien.
             </p>
-            <p>
+            <p data-i18n="about_p3">
               De nature passionnée et particulièrement motivé, j'espère que mon portfolio ne vous aura pas laissé indifférent.
               Sérieux, rigoureux, consciencieux et méthodique, je suis toujours prêt à donner vie à de nouveaux projets.
             </p>
           </div>
 
           <div class="about-timeline">
-            <h3>Parcours</h3>
+            <h3 data-i18n="timeline_title">Parcours</h3>
             <ul class="timeline">
               <li>
-                <strong>Master Informatique — Géométrie et Informatique Graphique</strong>
-                <span>Aix-Marseille Université</span>
-                <span>Programmation graphique (OpenGL), modélisation géométrique et maillages, Interface Homme Machine...</span>
+                <strong data-i18n="edu1_title">Master Informatique — Géométrie et Informatique Graphique</strong>
+                <span data-i18n="edu1_school">Aix-Marseille Université</span>
+                <span data-i18n="edu1_desc">Programmation graphique (OpenGL), modélisation géométrique et maillages, Interface Homme Machine...</span>
               </li>
               <li>
-                <strong>Bachelor en Sciences et Ingénierie des Systèmes Numériques pour le Multimédia - Major de promotion</strong>
-                <span>Développement informatique, 3D et jeu vidéo</span>
+                <strong data-i18n="edu2_title">Bachelor en Sciences et Ingénierie des Systèmes Numériques pour le Multimédia - Major de promotion</strong>
+                <span data-i18n="edu2_desc">Développement informatique, 3D et jeu vidéo</span>
               </li>
               <li>
-                <strong>1ère année de prépa intégrée — Polytech Marseille</strong>
+                <strong data-i18n="edu3_title">1ère année de prépa intégrée — Polytech Marseille</strong>
               </li>
               <li>
-                <strong>Baccalauréat Général — Mention Très Bien</strong>
-                <span>Lycée Paul Mélizan · Mathématiques et Physique-Chimie</span>
+                <strong data-i18n="edu4_title">Baccalauréat Général — Mention Très Bien</strong>
+                <span data-i18n="edu4_desc">Lycée Paul Mélizan · Mathématiques et Physique-Chimie</span>
               </li>
             </ul>
           </div>
@@ -150,23 +159,23 @@
       <div class="container">
         <div class="skills-grid">
           <div class="skill-group">
-            <h3>Langages</h3>
-            <p>C#, C++, Python, Java</p>
+            <h3 data-i18n="skills_lang_title">Langages</h3>
+            <p data-i18n="skills_lang_list">C#, C++, Python, Java</p>
           </div>
 
           <div class="skill-group">
-            <h3>Logiciels</h3>
-            <p>Unity, Unreal Engine, Blender (bases)</p>
+            <h3 data-i18n="skills_soft_title">Logiciels</h3>
+            <p data-i18n="skills_soft_list">Unity, Unreal Engine, Blender (bases)</p>
           </div>
 
           <div class="skill-group">
-            <h3>Technologies apprises</h3>
-            <p>Git, Linux, WebGL</p>
+            <h3 data-i18n="skills_tech_title">Technologies apprises</h3>
+            <p data-i18n="skills_tech_list">Git, Linux, WebGL</p>
           </div>
 
           <div class="skill-group">
-            <h3>Compétences interpersonnelles</h3>
-            <p>Travail d'équipe, rigueur et adaptabilité</p>
+            <h3 data-i18n="skills_inter_title">Compétences interpersonnelles</h3>
+            <p data-i18n="skills_inter_list">Travail d'équipe, rigueur et adaptabilité</p>
           </div>
         </div>
       </div>
@@ -177,8 +186,8 @@
       <div class="container">
         <div class="contact-box">
           <div>
-            <h2 class="section-title">Contactez-moi</h2>
-            <p style="color: var(--text-muted); margin-top: 0.85rem;">
+            <h2 class="section-title" data-i18n="contact_title">Contactez-moi</h2>
+            <p style="color: var(--text-muted); margin-top: 0.85rem;" data-i18n="contact_lead">
               Pour un stage, une collaboration ou simplement échanger autour du cinéma, de la 3D ou du jeu vidéo,
               n'hésitez pas à m'écrire.
             </p>
@@ -195,7 +204,7 @@
                 rel="noopener noreferrer"
               >
                 LinkedIn
-                <span>Voir le profil →</span>
+                <span data-i18n="contact_linkedin">Voir le profil →</span>
               </a>
               <a
                 class="contact-link-item"
@@ -204,7 +213,7 @@
                 rel="noopener noreferrer"
               >
                 GitHub
-                <span>Voir mes dépôts →</span>
+                <span data-i18n="contact_github">Voir mes dépôts →</span>
               </a>
             </div>
           </div>
@@ -216,32 +225,38 @@
           >
             <div class="form-row">
               <div class="field">
-                <label for="firstName">Prénom</label>
+                <label for="firstName" data-i18n="form_firstname">Prénom</label>
                 <input id="firstName" name="firstName" type="text" required autocomplete="given-name" />
               </div>
               <div class="field">
-                <label for="lastName">Nom</label>
+                <label for="lastName" data-i18n="form_lastname">Nom</label>
                 <input id="lastName" name="lastName" type="text" required autocomplete="family-name" />
               </div>
             </div>
 
             <div class="field">
-              <label for="email">E-mail</label>
+              <label for="email" data-i18n="form_email">E-mail</label>
               <input id="email" name="email" type="email" required autocomplete="email" />
             </div>
 
             <div class="field">
-              <label for="subject">Objet</label>
+              <label for="subject" data-i18n="form_subject">Objet</label>
               <input id="subject" name="subject" type="text" required />
             </div>
 
             <div class="field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Laissez-moi un message..." required></textarea>
+              <label for="message" data-i18n="form_message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Laissez-moi un message..."
+                data-i18n-placeholder="form_placeholder"
+                required
+              ></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary">Envoyer</button>
-            <p class="form-note">
+            <button type="submit" class="btn btn-primary" data-i18n="form_submit">Envoyer</button>
+            <p class="form-note" data-i18n="form_note">
               Aucune donnée n'est stockée ni revendue : ce formulaire sert uniquement à initier un échange par e-mail.
             </p>
           </form>
@@ -283,11 +298,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>© 2026 Alexis Baudillon — Marseille, France</div>
-      <div>Fait avec le cœur · Sans traceurs ni cookies</div>
+      <div data-i18n="footer_heart">Fait avec le cœur · Sans traceurs ni cookies</div>
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/alexis-baudillon/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="#top">Haut de page ↑</a>
+        <a href="mentions-legales.html" data-i18n="footer_legal">Mentions légales</a>
+        <a href="#top" data-i18n="footer_top">Haut de page ↑</a>
       </div>
     </div>
   </footer>

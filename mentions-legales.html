@@ -18,14 +18,21 @@
     <div class="container nav-inner">
       <a href="index.html" class="brand">
         <strong>Alexis Baudillon</strong>
-        <span>cinéma &amp; jeu vidéo</span>
+        <span data-legal="subtitle">cinéma &amp; jeu vidéo</span>
       </a>
-      <a href="index.html" class="btn btn-secondary btn-sm">← Retour au portfolio</a>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="index.html" class="btn btn-secondary btn-sm" data-legal="back">← Retour au portfolio</a>
+      </div>
     </div>
   </header>
 
   <main class="container legal-wrap">
-    <article class="legal-card">
+    <!-- Version Française -->
+    <article class="legal-card" id="legal-fr">
       <h1>Mentions légales</h1>
       <p class="legal-updated">Dernière mise à jour : 2026</p>
 
@@ -57,7 +64,7 @@
         reste la propriété de leurs auteurs respectifs et ne peut être reproduit sans autorisation préalable.
       </p>
       <p>
-        <a href="https://www.flaticon.com/free-icons/ice-breaker" title="ice breaker icons">Ice breaker icons created by afif fudin - Flaticon</a>
+        <a href="https://www.flaticon.com/free-icons/ice-breaker" title="ice breaker icons" target="_blank" rel="noopener noreferrer">Ice breaker icons created by afif fudin - Flaticon</a>
       </p>
 
       <h2>4. Données personnelles et cookies</h2>
@@ -72,15 +79,102 @@
         <a href="mailto:alexis.baudillon@gmail.com">alexis.baudillon@gmail.com</a>.
       </p>
     </article>
+
+    <!-- English Version -->
+    <article class="legal-card" id="legal-en" hidden>
+      <h1>Legal Notice</h1>
+      <p class="legal-updated">Last updated: 2026</p>
+
+      <h2>1. Publisher</h2>
+      <p>
+        This website is a personal, non-commercial portfolio published by:
+        <strong>Alexis Baudillon</strong>.<br />
+        Contact: <a href="mailto:alexis.baudillon@gmail.com">alexis.baudillon@gmail.com</a>
+      </p>
+      <p>
+        In accordance with Article 6-III-2 of French Law No. 2004-575 (LCEN), as a non-professional publisher,
+        full personal details have been provided to the hosting provider and are not publicly displayed on this site.
+      </p>
+
+      <h2>2. Hosting</h2>
+      <p>
+        This static website is hosted free of charge via <strong>GitHub Pages</strong> by:<br />
+        <strong>GitHub, Inc.</strong><br />
+        88 Colin P. Kelly Jr. Street<br />
+        San Francisco, CA 94107, United States<br />
+        Website: <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">https://pages.github.com</a>
+      </p>
+
+      <h2>3. Intellectual Property</h2>
+      <p>
+        Unless otherwise stated (team projects, academic coursework, game jams, or open-source licenses),
+        all content presented on this website (texts, screenshots, videos, 3D renders, shaders, and code excerpts)
+        remains the property of its respective authors and may not be reproduced without prior permission.
+      </p>
+      <p>
+        <a href="https://www.flaticon.com/free-icons/ice-breaker" title="ice breaker icons" target="_blank" rel="noopener noreferrer">Ice breaker icons created by afif fudin - Flaticon</a>
+      </p>
+
+      <h2>4. Personal Data &amp; Cookies</h2>
+      <p>
+        This is a static showcase website that <strong>does not use any advertising, analytics, or third-party tracking cookies</strong>,
+        and therefore does not require a cookie consent banner.
+      </p>
+      <p>
+        Any information you send by email when getting in touch is used solely to reply to your message and is never shared or sold
+        to third parties. Under GDPR, you have the right to access, rectify, or erase your personal data by writing to
+        <a href="mailto:alexis.baudillon@gmail.com">alexis.baudillon@gmail.com</a>.
+      </p>
+    </article>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>© 2026 Alexis Baudillon</div>
       <div class="footer-links">
-        <a href="index.html">Retour au portfolio</a>
+        <a href="index.html" data-legal="back_footer">Retour au portfolio</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const frCard = document.getElementById("legal-fr");
+      const enCard = document.getElementById("legal-en");
+      const btns = document.querySelectorAll(".lang-btn");
+      const labels = {
+        fr: {
+          title: "Mentions légales — Alexis Baudillon",
+          subtitle: "cinéma & jeu vidéo",
+          back: "← Retour au portfolio",
+          back_footer: "Retour au portfolio"
+        },
+        en: {
+          title: "Legal Notice — Alexis Baudillon",
+          subtitle: "cinema & video games",
+          back: "← Back to portfolio",
+          back_footer: "Back to portfolio"
+        }
+      };
+
+      function applyLang(lang) {
+        const l = lang === "en" ? "en" : "fr";
+        localStorage.setItem("portfolio_lang", l);
+        document.documentElement.lang = l;
+        document.title = labels[l].title;
+        frCard.hidden = l !== "fr";
+        enCard.hidden = l !== "en";
+        document.querySelectorAll("[data-legal]").forEach((el) => {
+          const k = el.getAttribute("data-legal");
+          if (labels[l][k]) el.textContent = labels[l][k];
+        });
+        btns.forEach((b) => b.classList.toggle("is-active", b.dataset.lang === l));
+      }
+
+      btns.forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+      const params = new URLSearchParams(window.location.search);
+      applyLang(params.get("lang") || localStorage.getItem("portfolio_lang") || "fr");
+    })();
+  </script>
 </body>
 </html>
