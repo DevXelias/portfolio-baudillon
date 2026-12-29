@@ -237,7 +237,6 @@
   const modalThumbs = document.getElementById("modal-thumbs");
   const modalMeta = document.getElementById("modal-meta");
   const modalDescription = document.getElementById("modal-description");
-  const colorScript = document.getElementById("color-script");
   const modalActions = document.getElementById("modal-actions");
   const prevBtn = document.getElementById("modal-prev");
   const nextBtn = document.getElementById("modal-next");
@@ -295,7 +294,6 @@
     currentLang = lang;
     localStorage.setItem("portfolio_lang", lang);
     applyStaticTranslations();
-    renderColorScript();
     renderCards();
     if (modal && modal.classList.contains("is-open") && currentProjectIndex !== -1) {
       renderModal(currentProjectIndex);
@@ -310,38 +308,6 @@
 
   function pad2(n) {
     return String(n).padStart(2, "0");
-  }
-
-  function renderColorScript() {
-    if (!colorScript) return;
-    colorScript.innerHTML = "";
-    orderedProjects().forEach((project, i) => {
-      const title = loc(project.title);
-      const li = document.createElement("li");
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "cs-tile";
-      btn.setAttribute("aria-label", title);
-      btn.title = title;
-
-      const swatch = document.createElement("span");
-      swatch.className = "cs-swatch";
-      const img = document.createElement("img");
-      img.src = safeUrl(project.cover);
-      img.alt = "";
-      img.setAttribute("aria-hidden", "true");
-      img.loading = "lazy";
-      swatch.appendChild(img);
-
-      const label = document.createElement("span");
-      label.className = "cs-label";
-      label.textContent = `${pad2(i + 1)} · ${title}`;
-
-      btn.append(swatch, label);
-      btn.addEventListener("click", () => openModalById(project.id));
-      li.appendChild(btn);
-      colorScript.appendChild(li);
-    });
   }
 
   function renderCards() {
@@ -471,6 +437,7 @@
       modalAward.textContent = `★ ${award}`;
       modalAward.hidden = false;
     } else {
+      modalAward.textContent = "";
       modalAward.hidden = true;
     }
 
@@ -728,7 +695,6 @@
   });
 
   applyStaticTranslations();
-  renderColorScript();
   renderCards();
   if (location.hash.startsWith("#projet/")) {
     const slug = location.hash.replace("#projet/", "");

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Young+Serif&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=Young+Serif&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/style.css" />
@@ -58,10 +58,10 @@
     <section class="hero">
       <div class="projector-beam" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <div class="hero-title-wrap">
-          <span class="hero-script" data-i18n="hero_script">Créer pour faire rêver</span>
-          <h1>Alexis Baudillon</h1>
-        </div>
+        <h1>Alexis Baudillon</h1>
+        <p class="hero-motto">
+          <span data-i18n="hero_script">Créer pour faire rêver</span>
+        </p>
         <p class="hero-tagline" data-i18n="hero_tagline">
           Apprenti programmeur graphique, créateur de jeux &amp; amoureux de cinéma.
         </p>
@@ -78,12 +78,6 @@
           <a href="#contact" class="btn btn-secondary" data-i18n="hero_cta_contact">Écrivons-nous</a>
         </div>
       </div>
-
-      <!-- Color script : une vignette par projet -->
-      <div class="container color-script-wrap">
-        <p class="mono-label"><span data-i18n="colorscript_label">Color script</span> <span class="mono-dim" data-i18n="colorscript_hint">· un projet, une ambiance</span></p>
-        <ol id="color-script" class="color-script"></ol>
-      </div>
     </section>
 
     <!-- Projets : la planche de storyboard -->
@@ -91,7 +85,6 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="mono-label" data-i18n="projects_kicker">Planche 01 · Storyboard</p>
             <h2 class="section-title" data-i18n="projects_title">Travaux réalisés</h2>
             <p class="section-subtitle" data-i18n="projects_subtitle">
               Cliquez sur une image pour découvrir le projet, ses visuels et ses démos.
@@ -118,7 +111,6 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="mono-label" data-i18n="about_kicker">Planche 02 · Le réalisateur</p>
             <h2 class="section-title" data-i18n="about_title">À propos</h2>
           </div>
         </div>
@@ -140,33 +132,31 @@
             </p>
           </div>
 
-          <!-- Parcours : une route sur une vieille carte -->
+          <!-- Parcours : du plus récent au plus ancien -->
           <div class="about-journey">
             <h3 data-i18n="timeline_title">Parcours</h3>
-            <p class="journey-intro" data-i18n="journey_intro">Il y a bien longtemps, dans un lycée pas si lointain…</p>
             <ol class="journey">
-              <li>
-                <span class="journey-marker" aria-hidden="true">I</span>
-                <strong data-i18n="edu4_title">Baccalauréat Général - Mention Très Bien</strong>
-                <span data-i18n="edu4_desc">Lycée Paul Mélizan - Mathématiques et Physique-Chimie</span>
-              </li>
-              <li>
-                <span class="journey-marker" aria-hidden="true">II</span>
-                <strong data-i18n="edu3_title">1ère année de prépa intégrée - Polytech Marseille</strong>
-              </li>
-              <li>
-                <span class="journey-marker" aria-hidden="true">III</span>
-                <strong data-i18n="edu2_title">Bachelor en Sciences et Ingénierie des Systèmes Numériques pour le Multimédia - Major de promotion</strong>
-                <span data-i18n="edu2_desc">Développement informatique, 3D et jeu vidéo</span>
-              </li>
               <li class="is-current">
-                <span class="journey-marker" aria-hidden="true">IV</span>
+                <span class="journey-marker" aria-hidden="true"></span>
                 <strong data-i18n="edu1_title">Master Informatique - Géométrie et Informatique Graphique</strong>
                 <span data-i18n="edu1_school">Aix-Marseille Université</span>
                 <span data-i18n="edu1_desc">Programmation graphique (OpenGL), modélisation géométrique et maillages, Interface Homme Machine...</span>
               </li>
+              <li>
+                <span class="journey-marker" aria-hidden="true"></span>
+                <strong data-i18n="edu2_title">Bachelor en Sciences et Ingénierie des Systèmes Numériques pour le Multimédia - Major de promotion</strong>
+                <span data-i18n="edu2_desc">Développement informatique, 3D et jeu vidéo</span>
+              </li>
+              <li>
+                <span class="journey-marker" aria-hidden="true"></span>
+                <strong data-i18n="edu3_title">1ère année de prépa intégrée - Polytech Marseille</strong>
+              </li>
+              <li>
+                <span class="journey-marker" aria-hidden="true"></span>
+                <strong data-i18n="edu4_title">Baccalauréat Général - Mention Très Bien</strong>
+                <span data-i18n="edu4_desc">Lycée Paul Mélizan - Mathématiques et Physique-Chimie</span>
+              </li>
             </ol>
-            <p class="journey-outro" data-i18n="journey_outro">Et la route se poursuit sans fin…</p>
           </div>
         </div>
       </div>
@@ -211,7 +201,6 @@
       <div class="container">
         <div class="ticket">
           <div class="ticket-main">
-            <p class="mono-label" data-i18n="contact_kicker">Billetterie</p>
             <h2 class="section-title" data-i18n="contact_title">Contactez-moi</h2>
             <p class="ticket-lead" data-i18n="contact_lead">
               Pour un stage, une collaboration ou simplement échanger autour du cinéma, de la 3D ou du jeu vidéo,
@@ -293,7 +282,6 @@
                 <span data-i18n="contact_github">Voir mes dépôts →</span>
               </a>
             </div>
-            <p class="stub-serial" aria-hidden="true">Nº 0013 · AMU · GIG</p>
           </aside>
         </div>
       </div>
