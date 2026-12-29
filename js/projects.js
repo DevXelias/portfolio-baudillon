@@ -65,6 +65,7 @@ const PROJECTS = [
   },
   {
     "id": "lulus-bubbles",
+    "featured": true,
     "title": {
       "fr": "Lulu's Bubbles",
       "en": "Lulu's Bubbles"

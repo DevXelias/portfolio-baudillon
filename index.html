@@ -8,11 +8,11 @@
     name="description"
     content="Portfolio d'Alexis Baudillon : programmeur graphique, créateur de jeux et passionné de cinéma."
   />
-  <!-- Polices éditoriale & manuscrite (Google Fonts : aucun cookie déposé) -->
+  <!-- Polices (Google Fonts : aucun cookie déposé) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Young+Serif&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/style.css" />
@@ -54,9 +54,10 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero : le faisceau du projecteur -->
     <section class="hero">
-      <div class="container">
+      <div class="projector-beam" aria-hidden="true"></div>
+      <div class="container hero-inner">
         <div class="hero-title-wrap">
           <span class="hero-script" data-i18n="hero_script">Créer pour faire rêver</span>
           <h1>Alexis Baudillon</h1>
@@ -77,13 +78,20 @@
           <a href="#contact" class="btn btn-secondary" data-i18n="hero_cta_contact">Écrivons-nous</a>
         </div>
       </div>
+
+      <!-- Color script : une vignette par projet -->
+      <div class="container color-script-wrap">
+        <p class="mono-label"><span data-i18n="colorscript_label">Color script</span> <span class="mono-dim" data-i18n="colorscript_hint">· un projet, une ambiance</span></p>
+        <ol id="color-script" class="color-script"></ol>
+      </div>
     </section>
 
-    <!-- Projets -->
+    <!-- Projets : la planche de storyboard -->
     <section id="projets" class="section">
       <div class="container">
         <div class="section-header">
           <div>
+            <p class="mono-label" data-i18n="projects_kicker">Planche 01 · Storyboard</p>
             <h2 class="section-title" data-i18n="projects_title">Travaux réalisés</h2>
             <p class="section-subtitle" data-i18n="projects_subtitle">
               Cliquez sur une image pour découvrir le projet, ses visuels et ses démos.
@@ -99,17 +107,20 @@
           </div>
         </div>
 
-        <div id="projects-grid" class="projects-grid" aria-live="polite">
+        <div id="projects-grid" class="storyboard" aria-live="polite">
           <!-- Généré automatiquement depuis js/projects.js -->
         </div>
       </div>
     </section>
 
-    <!-- À propos & Formation -->
+    <!-- À propos & Parcours -->
     <section id="a-propos" class="section">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title" data-i18n="about_title">À propos</h2>
+          <div>
+            <p class="mono-label" data-i18n="about_kicker">Planche 02 · Le réalisateur</p>
+            <h2 class="section-title" data-i18n="about_title">À propos</h2>
+          </div>
         </div>
 
         <div class="about-grid">
@@ -129,69 +140,135 @@
             </p>
           </div>
 
-          <div class="about-timeline">
+          <!-- Parcours : une route sur une vieille carte -->
+          <div class="about-journey">
             <h3 data-i18n="timeline_title">Parcours</h3>
-            <ul class="timeline">
+            <p class="journey-intro" data-i18n="journey_intro">Il y a bien longtemps, dans un lycée pas si lointain…</p>
+            <ol class="journey">
               <li>
-                <strong data-i18n="edu1_title">Master Informatique — Géométrie et Informatique Graphique</strong>
-                <span data-i18n="edu1_school">Aix-Marseille Université</span>
-                <span data-i18n="edu1_desc">Programmation graphique (OpenGL), modélisation géométrique et maillages, Interface Homme Machine...</span>
+                <span class="journey-marker" aria-hidden="true">I</span>
+                <strong data-i18n="edu4_title">Baccalauréat Général - Mention Très Bien</strong>
+                <span data-i18n="edu4_desc">Lycée Paul Mélizan - Mathématiques et Physique-Chimie</span>
               </li>
               <li>
+                <span class="journey-marker" aria-hidden="true">II</span>
+                <strong data-i18n="edu3_title">1ère année de prépa intégrée - Polytech Marseille</strong>
+              </li>
+              <li>
+                <span class="journey-marker" aria-hidden="true">III</span>
                 <strong data-i18n="edu2_title">Bachelor en Sciences et Ingénierie des Systèmes Numériques pour le Multimédia - Major de promotion</strong>
                 <span data-i18n="edu2_desc">Développement informatique, 3D et jeu vidéo</span>
               </li>
-              <li>
-                <strong data-i18n="edu3_title">1ère année de prépa intégrée — Polytech Marseille</strong>
+              <li class="is-current">
+                <span class="journey-marker" aria-hidden="true">IV</span>
+                <strong data-i18n="edu1_title">Master Informatique - Géométrie et Informatique Graphique</strong>
+                <span data-i18n="edu1_school">Aix-Marseille Université</span>
+                <span data-i18n="edu1_desc">Programmation graphique (OpenGL), modélisation géométrique et maillages, Interface Homme Machine...</span>
               </li>
-              <li>
-                <strong data-i18n="edu4_title">Baccalauréat Général — Mention Très Bien</strong>
-                <span data-i18n="edu4_desc">Lycée Paul Mélizan · Mathématiques et Physique-Chimie</span>
-              </li>
-            </ul>
+            </ol>
+            <p class="journey-outro" data-i18n="journey_outro">Et la route se poursuit sans fin…</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Compétences -->
-    <section id="competences" class="section">
+    <!-- Compétences : la claquette -->
+    <section id="competences" class="section section-tight">
       <div class="container">
-        <div class="skills-grid">
-          <div class="skill-group">
-            <h3 data-i18n="skills_lang_title">Langages</h3>
-            <p data-i18n="skills_lang_list">C#, C++, Python, Java</p>
-          </div>
-
-          <div class="skill-group">
-            <h3 data-i18n="skills_soft_title">Logiciels</h3>
-            <p data-i18n="skills_soft_list">Unity, Unreal Engine, Blender (bases)</p>
-          </div>
-
-          <div class="skill-group">
-            <h3 data-i18n="skills_tech_title">Technologies apprises</h3>
-            <p data-i18n="skills_tech_list">Git, Linux, WebGL</p>
-          </div>
-
-          <div class="skill-group">
-            <h3 data-i18n="skills_inter_title">Compétences interpersonnelles</h3>
-            <p data-i18n="skills_inter_list">Travail d'équipe, rigueur et adaptabilité</p>
+        <div class="clapper">
+          <div class="clapper-sticks" aria-hidden="true"></div>
+          <div class="clapper-board">
+            <div class="clapper-head">
+              <span data-i18n="clapper_prod">Prod. Alexis Baudillon</span>
+              <span data-i18n="clapper_scene">Scène : Compétences</span>
+              <span data-i18n="clapper_take">Prise : 1</span>
+            </div>
+            <dl class="clapper-rows">
+              <div>
+                <dt data-i18n="skills_lang_title">Langages</dt>
+                <dd data-i18n="skills_lang_list">C#, C++, Python, Java</dd>
+              </div>
+              <div>
+                <dt data-i18n="skills_soft_title">Logiciels</dt>
+                <dd data-i18n="skills_soft_list">Unity, Unreal Engine, Blender (bases)</dd>
+              </div>
+              <div>
+                <dt data-i18n="skills_tech_title">Technologies apprises</dt>
+                <dd data-i18n="skills_tech_list">Git, Linux, WebGL</dd>
+              </div>
+              <div>
+                <dt data-i18n="skills_inter_title">Compétences interpersonnelles</dt>
+                <dd data-i18n="skills_inter_list">Travail d'équipe, rigueur et adaptabilité</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
+    <!-- Contact : le ticket de cinéma -->
     <section id="contact" class="section">
       <div class="container">
-        <div class="contact-box">
-          <div>
+        <div class="ticket">
+          <div class="ticket-main">
+            <p class="mono-label" data-i18n="contact_kicker">Billetterie</p>
             <h2 class="section-title" data-i18n="contact_title">Contactez-moi</h2>
-            <p style="color: var(--text-muted); margin-top: 0.85rem;" data-i18n="contact_lead">
+            <p class="ticket-lead" data-i18n="contact_lead">
               Pour un stage, une collaboration ou simplement échanger autour du cinéma, de la 3D ou du jeu vidéo,
               n'hésitez pas à m'écrire.
             </p>
 
+            <form
+              id="contact-form"
+              class="contact-form"
+              data-email="alexis.baudillon@gmail.com"
+            >
+              <div class="form-row">
+                <div class="field">
+                  <label for="firstName" data-i18n="form_firstname">Prénom</label>
+                  <input id="firstName" name="firstName" type="text" required autocomplete="given-name" />
+                </div>
+                <div class="field">
+                  <label for="lastName" data-i18n="form_lastname">Nom</label>
+                  <input id="lastName" name="lastName" type="text" required autocomplete="family-name" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="email" data-i18n="form_email">E-mail</label>
+                  <input id="email" name="email" type="email" required autocomplete="email" />
+                </div>
+                <div class="field">
+                  <label for="subject" data-i18n="form_subject">Objet</label>
+                  <input id="subject" name="subject" type="text" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="message" data-i18n="form_message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Laissez-moi un message..."
+                  data-i18n-placeholder="form_placeholder"
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" data-i18n="form_submit">Envoyer</button>
+              <p class="form-note" data-i18n="form_note">
+                Aucune donnée n'est stockée ni revendue : ce formulaire sert uniquement à initier un échange par e-mail.
+              </p>
+            </form>
+          </div>
+
+          <aside class="ticket-stub">
+            <p class="stub-admit" data-i18n="stub_admit">Entrée · 1 personne</p>
+            <dl class="stub-info">
+              <div><dt data-i18n="stub_show">Séance</dt><dd data-i18n="stub_show_val">Stage en programmation graphique</dd></div>
+              <div><dt data-i18n="stub_room">Salle</dt><dd>Marseille, France</dd></div>
+            </dl>
             <div class="contact-links">
               <a class="contact-link-item" href="mailto:alexis.baudillon@gmail.com">
                 E-mail
@@ -216,56 +293,14 @@
                 <span data-i18n="contact_github">Voir mes dépôts →</span>
               </a>
             </div>
-          </div>
-
-          <form
-            id="contact-form"
-            class="contact-form"
-            data-email="alexis.baudillon@gmail.com"
-          >
-            <div class="form-row">
-              <div class="field">
-                <label for="firstName" data-i18n="form_firstname">Prénom</label>
-                <input id="firstName" name="firstName" type="text" required autocomplete="given-name" />
-              </div>
-              <div class="field">
-                <label for="lastName" data-i18n="form_lastname">Nom</label>
-                <input id="lastName" name="lastName" type="text" required autocomplete="family-name" />
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="email" data-i18n="form_email">E-mail</label>
-              <input id="email" name="email" type="email" required autocomplete="email" />
-            </div>
-
-            <div class="field">
-              <label for="subject" data-i18n="form_subject">Objet</label>
-              <input id="subject" name="subject" type="text" required />
-            </div>
-
-            <div class="field">
-              <label for="message" data-i18n="form_message">Message</label>
-              <textarea
-                id="message"
-                name="message"
-                placeholder="Laissez-moi un message..."
-                data-i18n-placeholder="form_placeholder"
-                required
-              ></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary" data-i18n="form_submit">Envoyer</button>
-            <p class="form-note" data-i18n="form_note">
-              Aucune donnée n'est stockée ni revendue : ce formulaire sert uniquement à initier un échange par e-mail.
-            </p>
-          </form>
+            <p class="stub-serial" aria-hidden="true">Nº 0013 · AMU · GIG</p>
+          </aside>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Modal Détail Projet -->
+  <!-- Modal Détail Projet : le générique -->
   <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -281,9 +316,8 @@
         <div id="modal-stage" class="modal-stage"></div>
         <p id="modal-caption" class="modal-caption" hidden></p>
         <div id="modal-thumbs" class="modal-thumbs" hidden></div>
-        <div id="modal-meta" class="meta-grid"></div>
         <p id="modal-description" class="modal-description"></p>
-        <div id="modal-tech" class="modal-tech-line"></div>
+        <div id="modal-meta" class="credits"></div>
         <div id="modal-actions" class="modal-actions" hidden></div>
       </div>
 
@@ -294,15 +328,35 @@
     </div>
   </div>
 
-  <!-- Footer -->
+  <!-- Easter egg : générique d'ouverture (code Konami) -->
+  <div id="crawl" class="crawl" hidden aria-hidden="true">
+    <div class="crawl-stars"></div>
+    <div class="crawl-viewport">
+      <div class="crawl-text">
+        <p class="crawl-episode" data-i18n="crawl_episode">Épisode XXII</p>
+        <h2 class="crawl-title" data-i18n="crawl_title">Un nouvel apprenti</h2>
+        <p data-i18n="about_p1"></p>
+        <p data-i18n="about_p2"></p>
+        <p data-i18n="about_p3"></p>
+      </div>
+    </div>
+    <p class="crawl-hint" data-i18n="crawl_hint">Échap ou clic pour revenir</p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Footer : le mot de la fin -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>© 2026 Alexis Baudillon — Marseille, France</div>
-      <div data-i18n="footer_heart">Fait avec le cœur · Sans traceurs ni cookies</div>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/alexis-baudillon/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="mentions-legales.html" data-i18n="footer_legal">Mentions légales</a>
-        <a href="#top" data-i18n="footer_top">Haut de page ↑</a>
+    <div class="container">
+      <p class="footer-fin" data-i18n="footer_fin">Fin</p>
+      <div class="footer-inner">
+        <div>© 2026 Alexis Baudillon — Marseille, France</div>
+        <div data-i18n="footer_heart">Fait avec le cœur · Sans traceurs ni cookies</div>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/alexis-baudillon/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mentions-legales.html" data-i18n="footer_legal">Mentions légales</a>
+          <a href="#top" data-i18n="footer_top">Haut de page ↑</a>
+        </div>
       </div>
     </div>
   </footer>
