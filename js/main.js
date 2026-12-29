@@ -71,7 +71,34 @@
       mail_from: "De :",
       mail_default_subject: "Contact via Portfolio",
       quote_open: "« ",
-      quote_close: " »"
+      quote_close: " »",
+      colorscript_label: "Color script",
+      colorscript_hint: "· un projet, une ambiance",
+      projects_kicker: "Planche 01 · Storyboard",
+      about_kicker: "Planche 02 · Le réalisateur",
+      journey_intro: "Il y a bien longtemps, dans un lycée pas si lointain…",
+      journey_outro: "Et la route se poursuit sans fin…",
+      clapper_prod: "Prod. Alexis Baudillon",
+      clapper_scene: "Scène : Compétences",
+      clapper_take: "Prise : 1",
+      contact_kicker: "Billetterie",
+      stub_admit: "Entrée · 1 personne",
+      stub_show: "Séance",
+      stub_show_val: "Stage en programmation graphique",
+      stub_room: "Salle",
+      footer_fin: "Fin",
+      panel_shot: "Plan",
+      featured_label: "Plan vedette",
+      credits_role: "Rôle",
+      credits_type: "Genre",
+      credits_platform: "Plateforme",
+      credits_year: "Sortie",
+      credits_tools: "Outils",
+      crawl_episode: "Épisode XXII",
+      crawl_title: "Un nouvel apprenti",
+      crawl_hint: "Échap ou clic pour revenir",
+      mellon_toast: "Mellon ! Les portes s'ouvrent, entre, ami.",
+      console_hint: "Psst… ↑ ↑ ↓ ↓ ← → ← → B A"
     },
     en: {
       page_title: "Portfolio - Alexis Baudillon",
@@ -144,7 +171,34 @@
       mail_from: "From:",
       mail_default_subject: "Contact via Portfolio",
       quote_open: "“",
-      quote_close: "”"
+      quote_close: "”",
+      colorscript_label: "Color script",
+      colorscript_hint: "· one project, one mood",
+      projects_kicker: "Board 01 · Storyboard",
+      about_kicker: "Board 02 · The director",
+      journey_intro: "A long time ago, in a high school not so far away…",
+      journey_outro: "And the road goes ever on…",
+      clapper_prod: "Prod. Alexis Baudillon",
+      clapper_scene: "Scene: Skills",
+      clapper_take: "Take: 1",
+      contact_kicker: "Box office",
+      stub_admit: "Admit one",
+      stub_show: "Showing",
+      stub_show_val: "Graphics programming internship",
+      stub_room: "Theater",
+      footer_fin: "The End",
+      panel_shot: "Shot",
+      featured_label: "Featured shot",
+      credits_role: "Role",
+      credits_type: "Genre",
+      credits_platform: "Platform",
+      credits_year: "Released",
+      credits_tools: "Tools",
+      crawl_episode: "Episode XXII",
+      crawl_title: "A New Apprentice",
+      crawl_hint: "Esc or click to go back",
+      mellon_toast: "Mellon! The doors open, enter, friend.",
+      console_hint: "Psst… ↑ ↑ ↓ ↓ ← → ← → B A"
     }
   };
 
@@ -183,7 +237,7 @@
   const modalThumbs = document.getElementById("modal-thumbs");
   const modalMeta = document.getElementById("modal-meta");
   const modalDescription = document.getElementById("modal-description");
-  const modalTech = document.getElementById("modal-tech");
+  const colorScript = document.getElementById("color-script");
   const modalActions = document.getElementById("modal-actions");
   const prevBtn = document.getElementById("modal-prev");
   const nextBtn = document.getElementById("modal-next");
@@ -241,34 +295,82 @@
     currentLang = lang;
     localStorage.setItem("portfolio_lang", lang);
     applyStaticTranslations();
+    renderColorScript();
     renderCards();
     if (modal && modal.classList.contains("is-open") && currentProjectIndex !== -1) {
       renderModal(currentProjectIndex);
     }
   }
 
+  // Ordre d'affichage : le projet vedette ouvre la planche
+  function orderedProjects() {
+    if (typeof PROJECTS === "undefined") return [];
+    return PROJECTS.slice().sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function renderColorScript() {
+    if (!colorScript) return;
+    colorScript.innerHTML = "";
+    orderedProjects().forEach((project, i) => {
+      const title = loc(project.title);
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cs-tile";
+      btn.setAttribute("aria-label", title);
+      btn.title = title;
+
+      const swatch = document.createElement("span");
+      swatch.className = "cs-swatch";
+      const img = document.createElement("img");
+      img.src = safeUrl(project.cover);
+      img.alt = "";
+      img.setAttribute("aria-hidden", "true");
+      img.loading = "lazy";
+      swatch.appendChild(img);
+
+      const label = document.createElement("span");
+      label.className = "cs-label";
+      label.textContent = `${pad2(i + 1)} · ${title}`;
+
+      btn.append(swatch, label);
+      btn.addEventListener("click", () => openModalById(project.id));
+      li.appendChild(btn);
+      colorScript.appendChild(li);
+    });
+  }
+
   function renderCards() {
     if (!grid || typeof PROJECTS === "undefined") return;
     grid.innerHTML = "";
 
-    const filtered = PROJECTS.filter((p) => {
+    const filtered = orderedProjects().filter((p) => {
       if (activeFilter === "all") return true;
       return Array.isArray(p.categories) && p.categories.includes(activeFilter);
     });
 
-    filtered.forEach((project) => {
+    filtered.forEach((project, i) => {
       const title = loc(project.title);
       const award = loc(project.award);
       const summary = loc(project.summary);
+      const featured = project.featured && activeFilter === "all";
 
       const card = document.createElement("article");
-      card.className = "project-card";
+      card.className = `panel${featured ? " is-featured" : ""}`;
       card.tabIndex = 0;
       card.setAttribute("role", "button");
       card.setAttribute("aria-label", title);
 
-      const mediaDiv = document.createElement("div");
-      mediaDiv.className = "card-media";
+      const head = document.createElement("div");
+      head.className = "panel-head";
+      head.innerHTML = `<strong>${t("panel_shot")} ${pad2(i + 1)}${featured ? ` · ${t("featured_label")}` : ""}</strong><span>${project.year}</span>`;
+
+      const frame = document.createElement("div");
+      frame.className = "panel-frame";
 
       const img = document.createElement("img");
       img.src = safeUrl(project.cover);
@@ -277,28 +379,31 @@
       img.onerror = () => {
         img.replaceWith(createFallbackBox(title, project.cover));
       };
-      mediaDiv.appendChild(img);
+      frame.appendChild(img);
 
       if (hasVideo(project)) {
-        const vidPill = document.createElement("span");
-        vidPill.className = "card-video-pill";
-        vidPill.textContent = t("video_badge");
-        mediaDiv.appendChild(vidPill);
+        const vid = document.createElement("span");
+        vid.className = "panel-video";
+        vid.textContent = t("video_badge");
+        frame.appendChild(vid);
       }
 
-      const body = document.createElement("div");
-      body.className = "card-body";
-      body.innerHTML = `
-        <div class="card-title-row">
-          <h3 class="card-title">${title}</h3>
-          <span class="card-year">${project.year}</span>
-        </div>
-        ${award ? `<p class="card-award">★ ${award}</p>` : ""}
-        <p class="card-excerpt">${t("quote_open")}${summary}${t("quote_close")}</p>
-      `;
+      if (award) {
+        const stamp = document.createElement("span");
+        stamp.className = "panel-stamp";
+        stamp.textContent = `★ ${award}`;
+        frame.appendChild(stamp);
+      }
 
-      card.appendChild(mediaDiv);
-      card.appendChild(body);
+      const titleEl = document.createElement("h3");
+      titleEl.className = "panel-title";
+      titleEl.textContent = title;
+
+      const note = document.createElement("p");
+      note.className = "panel-note";
+      note.textContent = summary;
+
+      card.append(head, frame, titleEl, note);
 
       const openHandler = () => openModalById(project.id);
       card.addEventListener("click", openHandler);
@@ -413,15 +518,19 @@
       modalThumbs.hidden = true;
     }
 
-    modalMeta.innerHTML = `
-      <div class="meta-cell"><span>${t("meta_role")}</span><strong>${role}</strong></div>
-      <div class="meta-cell"><span>${t("meta_year")}</span><strong>${project.year}</strong></div>
-      <div class="meta-cell"><span>${t("meta_type")}</span><strong>${type}</strong></div>
-      <div class="meta-cell"><span>${t("meta_platform")}</span><strong>${platform}</strong></div>
-    `;
+    const credits = [
+      [t("credits_role"), role],
+      [t("credits_type"), type],
+      [t("credits_platform"), platform],
+      [t("credits_tools"), Array.isArray(project.tech) ? project.tech.join(" · ") : ""],
+      [t("credits_year"), project.year]
+    ];
+    modalMeta.innerHTML = credits
+      .filter(([, value]) => value)
+      .map(([label, value]) => `<div class="credits-line"><span>${label}</span><strong>${value}</strong></div>`)
+      .join("");
 
     modalDescription.textContent = description;
-    modalTech.textContent = `${t("tools_prefix")} : ${project.tech.join(" · ")}`;
 
     modalActions.innerHTML = "";
     if (Array.isArray(project.links) && project.links.length > 0) {
@@ -540,10 +649,91 @@
     });
   }
 
+  // Easter eggs (Star Wars & Seigneur des Anneaux)
+  const crawl = document.getElementById("crawl");
+  const toast = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 4000);
+  }
+
+  function openCrawl() {
+    if (!crawl) return;
+    const textEl = crawl.querySelector(".crawl-text");
+    if (textEl) {
+      textEl.style.animation = "none";
+      void textEl.offsetHeight;
+      textEl.style.animation = "";
+    }
+    crawl.hidden = false;
+    crawl.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeCrawl() {
+    if (!crawl || crawl.hidden) return;
+    crawl.hidden = true;
+    crawl.setAttribute("aria-hidden", "true");
+    if (!modal || !modal.classList.contains("is-open")) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  if (crawl) {
+    crawl.addEventListener("click", closeCrawl);
+  }
+
+  const KONAMI = [
+    "arrowup", "arrowup", "arrowdown", "arrowdown",
+    "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"
+  ];
+  let konamiIndex = 0;
+  let typedBuffer = "";
+
+  document.addEventListener("keydown", (e) => {
+    if (crawl && !crawl.hidden && e.key === "Escape") {
+      closeCrawl();
+      return;
+    }
+
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+    const key = e.key.toLowerCase();
+
+    if (key === KONAMI[konamiIndex]) {
+      konamiIndex += 1;
+      if (konamiIndex === KONAMI.length) {
+        konamiIndex = 0;
+        openCrawl();
+      }
+    } else {
+      konamiIndex = key === KONAMI[0] ? 1 : 0;
+    }
+
+    if (key.length === 1 && /[a-z]/.test(key)) {
+      typedBuffer = (typedBuffer + key).slice(-6);
+      if (typedBuffer === "mellon") {
+        typedBuffer = "";
+        showToast(t("mellon_toast"));
+      }
+    }
+  });
+
   applyStaticTranslations();
+  renderColorScript();
   renderCards();
   if (location.hash.startsWith("#projet/")) {
     const slug = location.hash.replace("#projet/", "");
     openModalById(slug);
   }
+  console.info(t("console_hint"));
 })();
+
